@@ -139,7 +139,7 @@ const About = () => {
 
                     <div className="relative mt-6 h-48 w-full overflow-hidden rounded-2xl">
                         <img
-                            src="/scrollbgimg.png"
+                            src="/scrollbgimg.webp"
                             alt="Athlete training in the gym"
                             className="h-full w-full object-cover"
                         />
@@ -193,7 +193,7 @@ const About = () => {
                 <div className="sticky top-0 h-screen w-full overflow-hidden">
                     {/* Layer 1 — background image */}
                     <img
-                        src="/scrollbgimg.png"
+                        src="/scrollbgimg.webp"
                         alt="Athlete training in the gym"
                         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                     />

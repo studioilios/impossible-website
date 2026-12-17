@@ -5,7 +5,7 @@ import Footer from "@ia/components/Footer";
 import { privacyPolicy } from "@ia/lib/legal";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy | Impossible AI",
+    title: "Privacy Policy",
     description: "How Impossible AI collects, uses, and protects your personal, fitness, and health data.",
 };
 

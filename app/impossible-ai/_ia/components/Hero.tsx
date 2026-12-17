@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { navLinks } from "@ia/lib/nav";
+import { moreLinks, navLinks } from "@ia/lib/nav";
+import { site } from "@ia/lib/site";
 
 const Hero = () => {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -59,8 +60,9 @@ const Hero = () => {
                         Menu
                     </button>
                     <a
-                        href="#"
-                        title=""
+                        href={site.links.playStore}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center justify-center rounded-full bg-black px-3.5 py-1.5 font-display text-[10px] font-semibold uppercase tracking-widest text-white transition-colors hover:bg-neutral-800 focus:outline-none sm:px-5 sm:py-2 sm:text-xs"
                     >
                         Get the App
@@ -82,7 +84,7 @@ const Hero = () => {
                                     transition={{ duration: 0.2 }}
                                     className="absolute right-0 top-full z-40 mt-2 w-56 overflow-hidden rounded-2xl bg-white p-2 shadow-xl ring-1 ring-black/5"
                                 >
-                                    {navLinks.map((link) => (
+                                    {[...navLinks, ...moreLinks].map((link) => (
                                         <Link
                                             key={link.href}
                                             href={link.href}
@@ -165,7 +167,7 @@ const Hero = () => {
                 className="absolute left-1/2 top-[40%] z-0 -translate-x-1/2 -translate-y-1/2"
             >
                 <img
-                    src="/hero.png"
+                    src="/hero.webp"
                     alt="Athlete in motion"
                     className="h-[40vh] w-auto object-contain drop-shadow-2xl sm:h-[50vh]"
                 />

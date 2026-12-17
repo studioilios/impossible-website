@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { partnerMailto, site } from "@ia/lib/site";
 
 const ctas = [
-    { label: "Download on Android", primary: true },
-    { label: "Join the Waitlist", primary: false },
-    { label: "Become a Partner", primary: false },
-    { label: "Contact Us", primary: false },
+    { label: "Download on Android", href: site.links.playStore, primary: true, external: true },
+    { label: "Become a Partner", href: partnerMailto, primary: false, external: false },
+    { label: "Contact Us", href: site.routes.contact, primary: false, external: false },
 ];
 
 const GetStarted = () => {
@@ -60,7 +60,8 @@ const GetStarted = () => {
                         c.primary ? (
                             <a
                                 key={c.label}
-                                href="#"
+                                href={c.href}
+                                {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                                 className="inline-flex items-center justify-center rounded-full border-2 border-transparent bg-black px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white shadow-sm transition-all hover:bg-neutral-800"
                             >
                                 {c.label}
@@ -68,12 +69,29 @@ const GetStarted = () => {
                         ) : (
                             <a
                                 key={c.label}
-                                href="#"
+                                href={c.href}
                                 className="inline-flex items-center justify-center rounded-full border-2 border-black/15 bg-white px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-neutral-800 transition-all hover:border-primary hover:text-primary"
                             >
                                 {c.label}
                             </a>
                         )
+                    )}
+                    {site.links.appStore ? (
+                        <a
+                            href={site.links.appStore}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center rounded-full border-2 border-black/15 bg-white px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-neutral-800 transition-all hover:border-primary hover:text-primary"
+                        >
+                            Download on iOS
+                        </a>
+                    ) : (
+                        <span
+                            aria-disabled="true"
+                            className="inline-flex cursor-default items-center justify-center rounded-full border-2 border-dashed border-black/15 bg-white/60 px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-neutral-400"
+                        >
+                            iOS Coming Soon
+                        </span>
                     )}
                 </motion.div>
             </div>

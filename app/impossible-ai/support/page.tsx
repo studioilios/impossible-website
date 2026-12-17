@@ -4,7 +4,7 @@ import Support from "@ia/components/sections/Support";
 import Footer from "@ia/components/Footer";
 
 export const metadata: Metadata = {
-    title: "Support | Impossible AI",
+    title: "Support",
     description: "Get help with your Impossible AI account, workouts, tracking, rewards, privacy, and account deletion.",
 };
 

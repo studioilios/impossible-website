@@ -5,7 +5,7 @@ import Footer from "@ia/components/Footer";
 import { termsOfUse } from "@ia/lib/legal";
 
 export const metadata: Metadata = {
-    title: "Terms of Use | Impossible AI",
+    title: "Terms of Use",
     description: "The terms that govern your use of the Impossible AI app and website.",
 };
 

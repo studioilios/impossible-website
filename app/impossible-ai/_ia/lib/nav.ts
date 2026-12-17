@@ -6,3 +6,9 @@ export const navLinks = [
     { label: "Compare", href: "/impossible-ai/compare" },
     { label: "Pricing", href: "/impossible-ai/pricing" },
 ];
+
+export const moreLinks = [
+    { label: "About", href: "/impossible-ai/about" },
+    { label: "Careers", href: "/impossible-ai/careers" },
+    { label: "Contact", href: "/impossible-ai/contact" },
+];

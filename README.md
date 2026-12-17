@@ -1,37 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Impossible AI Website
 
-## Getting Started
+Marketing site for the Impossible AI fitness app. Next.js on Netlify, with Supabase for data.
 
-First, run the development server:
+## Run
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What |
+|---|---|
+| `/impossible-ai` | Home |
+| `/impossible-ai/about` | About |
+| `/impossible-ai/careers` | Careers form |
+| `/impossible-ai/contact` | Contact form and channels |
+| `/impossible-ai/support` | Help, account deletion, contact form |
+| `/access` | Private analytics, messages and careers |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Backend
 
-## Learn More
+| Part | File |
+|---|---|
+| Database | `supabase/schema.sql` |
+| Contact form | `app/api/contact/route.ts` |
+| Careers form | `app/api/careers/route.ts` |
+| Queue | `app/impossible-ai/_ia/lib/server/queue.ts` |
+| Queue retry job | `netlify/functions/drain-outbox.mts` |
+| Page tracking | `netlify/edge-functions/track.ts` |
+| Admin | `app/access/`, `app/api/access/` |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# impossible-website
+Setup steps are in `docs/SETUP.md`. The plan is in `docs/PLAN.md`.

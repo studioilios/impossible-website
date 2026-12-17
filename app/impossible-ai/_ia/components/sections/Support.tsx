@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { site } from "@ia/lib/site";
+import ContactForm from "@ia/components/ContactForm";
 
 const channels = [
     {
@@ -118,12 +119,6 @@ const Topic = ({ q, a, index }: { q: string; a: string; index: number }) => {
 };
 
 const Support = () => {
-    const [topic, setTopic] = useState("Login or account");
-    const [message, setMessage] = useState("");
-    const [email, setEmail] = useState("");
-
-    const mailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent(`[${topic}] Impossible AI support`)}&body=${encodeURIComponent(`${message}\n\nReply to: ${email}`)}`;
-
     return (
         <>
             <section className="relative overflow-hidden bg-black px-6 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:px-12 xl:px-16">
@@ -252,52 +247,7 @@ const Support = () => {
                         </p>
                     </div>
 
-                    <form
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            window.location.href = mailto;
-                        }}
-                        className="mt-10 space-y-4 rounded-3xl border border-black/10 bg-neutral-50 p-6 sm:p-8"
-                    >
-                        <label className="block">
-                            <span className="font-display text-xs font-semibold uppercase tracking-widest text-neutral-500">Your email</span>
-                            <input
-                                type="email"
-                                required
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                className="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 font-sans text-sm text-neutral-900 outline-none transition-colors focus:border-primary"
-                            />
-                        </label>
-                        <label className="block">
-                            <span className="font-display text-xs font-semibold uppercase tracking-widest text-neutral-500">Topic</span>
-                            <select
-                                value={topic}
-                                onChange={(e) => setTopic(e.target.value)}
-                                className="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 font-sans text-sm text-neutral-900 outline-none transition-colors focus:border-primary"
-                            >
-                                {["Login or account", "Workouts and tracking", "Nutrition", "Rewards", "Community", "Privacy or deletion", "Other"].map((t) => (
-                                    <option key={t}>{t}</option>
-                                ))}
-                            </select>
-                        </label>
-                        <label className="block">
-                            <span className="font-display text-xs font-semibold uppercase tracking-widest text-neutral-500">Message</span>
-                            <textarea
-                                required
-                                rows={5}
-                                value={message}
-                                onChange={(e) => setMessage(e.target.value)}
-                                className="mt-2 w-full resize-none rounded-xl border border-black/10 bg-white px-4 py-3 font-sans text-sm text-neutral-900 outline-none transition-colors focus:border-primary"
-                            />
-                        </label>
-                        <button
-                            type="submit"
-                            className="inline-flex w-full items-center justify-center rounded-full bg-black px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-neutral-800"
-                        >
-                            Send Message
-                        </button>
-                    </form>
+                    <ContactForm />
                 </div>
             </section>
         </>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -12,9 +12,35 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const description = "India's AI fitness app. AI coaching, nutrition, rewards and athlete tools, built for Indian bodies and lifestyles.";
+
 export const metadata: Metadata = {
-  title: "Impossible AI",
-  description: "Maintained by Humanova Minds",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Impossible AI",
+    template: "%s | Impossible AI",
+  },
+  description,
+  applicationName: "Impossible AI",
+  openGraph: {
+    type: "website",
+    siteName: "Impossible AI",
+    title: "Impossible AI",
+    description,
+    url: "/impossible-ai",
+    images: [{ url: "/hero.webp", width: 1536, height: 1024, alt: "Impossible AI" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Impossible AI",
+    description,
+    images: ["/hero.webp"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
 };
 
 export default function RootLayout({

@@ -43,6 +43,7 @@ export const privacyPolicy: LegalDoc = {
                         ["Nutrition", "Meals, food photos, and logs you add to the nutrition tracker."],
                         ["Messages and community", "Posts, comments, chat messages, and messages you send to the AI coach."],
                         ["Technical", "App version, device model, operating system, crash logs, and basic usage analytics."],
+                        ["Website", "Pages you visit, time spent on each page, approximate city and country based on your IP address, and device and browser type, linked to a random ID stored in your browser. We do not store your IP address and use no advertising cookies. We also keep messages and profiles you send through our website forms."],
                     ],
                 },
             ],

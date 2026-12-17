@@ -125,7 +125,7 @@ const PhoneShowcase = () => (
     >
         <div className="pointer-events-none absolute inset-x-10 bottom-2 h-8 rounded-full bg-black/15 blur-2xl" />
         <Image
-            src="/appimg3.png"
+            src="/appimg3.webp"
             alt="Impossible AI progress and streaks screen"
             width={1024}
             height={1536}

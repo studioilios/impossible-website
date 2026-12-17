@@ -2,6 +2,7 @@
 
 import { MouseEvent } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { site } from "@ia/lib/site";
 import SectionHeading from "@ia/components/ui/SectionHeading";
 
 const missions = [
@@ -92,7 +93,9 @@ const Gamification = () => {
                         </div>
 
                         <motion.a
-                            href="#"
+                            href={site.links.playStore}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             initial={{ opacity: 0, y: 16 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
@@ -152,7 +155,7 @@ const Gamification = () => {
                                     </div>
 
                                     <img
-                                        src="/GamePlay.png"
+                                        src="/GamePlay.webp"
                                         alt="Impossible AI fitness game map"
                                         className="w-full object-contain"
                                     />

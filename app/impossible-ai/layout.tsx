@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Rajdhani } from "next/font/google";
 import PageTransition from "./_ia/components/PageTransition";
+import Tracker from "./_ia/components/Tracker";
 
 const rajdhani = Rajdhani({
   variable: "--font-display",
@@ -9,7 +10,10 @@ const rajdhani = Rajdhani({
 });
 
 export const metadata: Metadata = {
-  title: "Impossible AI",
+  title: {
+    default: "Impossible AI",
+    template: "%s | Impossible AI",
+  },
   description: "India's AI Multi-Agent Fitness Platform.",
 };
 
@@ -21,6 +25,7 @@ export default function ImpossibleAiLayout({
   return (
     <div className={`${rajdhani.variable} flex flex-col`}>
       <PageTransition />
+      <Tracker />
       {children}
     </div>
   );

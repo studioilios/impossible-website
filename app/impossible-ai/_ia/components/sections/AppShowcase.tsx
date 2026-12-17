@@ -70,7 +70,7 @@ const AppShowcase = () => {
                     <div className="relative flex-shrink-0">
                         <PhoneVisual delay={0} align="left">
                             <Image
-                                src="/appimg2.png"
+                                src="/appimg2.webp"
                                 alt="Impossible AI daily briefing screen"
                                 width={1024}
                                 height={1536}
@@ -103,7 +103,7 @@ const AppShowcase = () => {
                     <div className="relative flex-shrink-0">
                         <PhoneVisual delay={0.12} align="right">
                             <Image
-                                src="/appimg1.png"
+                                src="/appimg1.webp"
                                 alt="Impossible AI real-time form feedback screen"
                                 width={408}
                                 height={612}
